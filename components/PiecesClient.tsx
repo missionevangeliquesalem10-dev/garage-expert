@@ -73,11 +73,33 @@ export default function PiecesClient({ initialPieces = [] }: { initialPieces: an
           );
         });
 
-  // REDIRECTION WHATSAPP AVEC MESSAGE PERSONNALISÉ
-  const openWhatsApp = (nomPiece: string, categoriePiece?: string, prixPiece?: number | string) => {
-    const detailCat = categoriePiece ? ` (Catégorie: ${categoriePiece})` : '';
-    const detailPrix = prixPiece ? ` - Prix: ${Number(prixPiece).toLocaleString()} FCFA` : '';
-    const message = `Bonjour, je souhaite vérifier la disponibilité et obtenir un devis pour la pièce suivante : *${nomPiece}*${detailCat}${detailPrix}.`;
+  // REDIRECTION WHATSAPP AVEC NOM / DÉSIGNATION, CATÉGORIE ET DÉTAILS DE LA PIÈCE
+  const openWhatsApp = (piece: any) => {
+    const nomPiece = (piece?.nom || piece?.designation || "Pièce automobile").trim();
+    const categoriePiece = (piece?.categorie || "Pièce Auto").trim();
+    const detailsDesignation = (piece?.designation || piece?.message || "").trim();
+    const prixNum = Number(piece?.prix);
+
+    const lignes = [
+      "Bonjour, je souhaite vérifier la disponibilité et obtenir un devis pour cette pièce :",
+      `• *Pièce / Désignation* : ${nomPiece}`,
+      `• *Catégorie* : ${categoriePiece}`,
+    ];
+
+    if (detailsDesignation && detailsDesignation.toLowerCase() !== nomPiece.toLowerCase()) {
+      lignes.push(`• *Détails* : ${detailsDesignation}`);
+    }
+    if (piece?.annee) {
+      lignes.push(`• *Année* : ${piece.annee}`);
+    }
+    if (piece?.km) {
+      lignes.push(`• *Kilométrage* : ${piece.km}`);
+    }
+    if (!Number.isNaN(prixNum) && prixNum > 0) {
+      lignes.push(`• *Prix indicatif* : ${prixNum.toLocaleString()} FCFA`);
+    }
+
+    const message = lignes.join("\n");
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   };
@@ -139,7 +161,7 @@ export default function PiecesClient({ initialPieces = [] }: { initialPieces: an
               {piecesFiltrees.map((piece) => (
                 <article
                   key={piece.id}
-                  onClick={() => openWhatsApp(piece.nom, piece.categorie, piece.prix)}
+                  onClick={() => openWhatsApp(piece)}
                   className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-red-600 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between cursor-pointer"
                 >
                   <div>
@@ -150,7 +172,7 @@ export default function PiecesClient({ initialPieces = [] }: { initialPieces: an
                           piece.image ||
                           "https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&q=80"
                         }
-                        alt={piece.nom}
+                        alt={piece.nom || piece.designation || "Pièce auto"}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src =
@@ -170,7 +192,7 @@ export default function PiecesClient({ initialPieces = [] }: { initialPieces: an
                         {piece.categorie || "Pièce Auto"}
                       </span>
                       <h2 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-950 transition line-clamp-2 leading-snug">
-                        {piece.nom}
+                        {piece.nom || piece.designation}
                       </h2>
                       {Number(piece.prix) > 0 && (
                         <p className="text-xs font-black text-red-600 mt-1.5">
@@ -185,7 +207,7 @@ export default function PiecesClient({ initialPieces = [] }: { initialPieces: an
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        openWhatsApp(piece.nom, piece.categorie, piece.prix);
+                        openWhatsApp(piece);
                       }}
                       className="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-3 rounded-xl transition-all duration-300 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm"
                     >
