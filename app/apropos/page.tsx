@@ -74,7 +74,7 @@ export default function AproposPage() {
             <span className="text-blue-900 drop-shadow-md">Performance</span>
           </h1>
           <p className="text-slate-300 text-sm sm:text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
-            Plus qu'un simple garage, nous sommes les gardiens de votre passion automobile depuis plus de 10 ans.
+            Plus qu'un simple garage, nous sommes les gardiens de votre passion automobile depuis plus de 6 ans.
           </p>
         </div>
       </section>
@@ -152,7 +152,7 @@ export default function AproposPage() {
             <div className="grid grid-cols-2 gap-4 sm:gap-6 mt-8">
               <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
                 <p className="text-3xl sm:text-4xl font-black text-blue-900 tracking-tight italic">
-                  <Counter target="12" suffix="+" />
+                  <Counter target="6" suffix="+" />
                 </p>
                 <p className="text-[10px] sm:text-xs font-black uppercase text-slate-400 tracking-wider mt-1">
                   Années d'expérience
@@ -161,7 +161,7 @@ export default function AproposPage() {
 
               <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
                 <p className="text-3xl sm:text-4xl font-black text-blue-900 tracking-tight italic">
-                  <Counter target="2.5" suffix="k" />
+                  <Counter target="1.5" suffix="k" />
                 </p>
                 <p className="text-[10px] sm:text-xs font-black uppercase text-slate-400 tracking-wider mt-1">
                   Clients satisfaits
